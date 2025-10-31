@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>得意先一覧</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>得意先一覧</h1>
+<table border="1">
+<tr><th>No</th><th>コード</th><th>名称</th><th>営業担当</th></tr>
+<script>
+for(let i=1; i<=10; i++){
+  document.write(`<tr>
+    <td>${i}</td>
+    <td><a href="code.html?code=${String(i).padStart(4,'0')}">000${i}</a></td>
+    <td>株式会社${i}</td>
+    <td>ミスミ太郎</td>
+  </tr>`);
+}
+</script>
+</table>
+<button onclick="location.href='home.html'">システムメニュー</button>
+</body>
+</html>
