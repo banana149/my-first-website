@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>コード詳細</title>
+<link rel="stylesheet" href="style.css">
+<script>
+function getParam(name){
+  const url = new URL(window.location.href);
+  return url.searchParams.get(name);
+}
+window.onload = function(){
+  const code = getParam('code');
+  document.getElementById('code').textContent = code;
+  document.getElementById('name').textContent = '株式会社' + parseInt(code);
+  document.getElementById('person').textContent = 'ミスミ太郎';
+}
+function printPage(){
+  window.print();
+}
+</script>
+</head>
+<body>
+<h1>コード詳細</h1>
+<p>コード: <span id="code"></span></p>
+<p>名称: <span id="name"></span></p>
+<p>営業担当: <span id="person"></span></p>
+<img src="sample.jpg" alt="画像" width="200">
+<br>
+<button onclick="printPage()">＋ 印刷</button>
+<button onclick="location.href='customer.html'">戻る</button>
+</body>
+</html>
